@@ -13,7 +13,7 @@
 - `tabs`: the clickable nav row above the dashboard, each `{ "icon", "label", "url" }`; the first is lit (or set `"active": true` on one). `url` can be `#projects` to jump to the project cards
 - `insight`: the lime Insights card; wrap one word or number in `{ }` to circle it, best at the very start (`"{5} live AI & data products…"`)
 - `askTitle` / `askSubtitle`: the "Ask about my work" panel; its chips are the first two tools of each `stack` row and its field shows your email from `links`
-- `blogRepo` / `blogPath`: where the blog lives; posts are counted (with their dates) from `<blogPath>/feed.xml`
+- `blogRepo` / `blogPath`: where the blog lives; posts are counted (with their dates) from `<blogPath>/feed.xml`; the Writing donut counts topics from the `data-tag` attributes in `<blogPath>/index.html` (with no topics found it shows your repos' languages instead)
 - `stack`: rows of `[group, [tools]]`, shown as chips on the dashboard and in the image's alt text
 - `featured`: project cards, each `{ "repo", "title", "url", "tag", "description", "language" }` (`language` overrides the main language GitHub reports); cards link to `url` (or the repo)
 - `intro` and `facts`: the About card; `links`: the contact cards under it, each `{ "icon", "label", "value", "url" }` (icons: mail, linkedin, globe, github, pin)

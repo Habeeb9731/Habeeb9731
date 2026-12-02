@@ -64,20 +64,28 @@ async function fetchLive() {
     avatar = `data:${img.headers.get("content-type") || "image/png"};base64,${Buffer.from(await img.arrayBuffer()).toString("base64")}`;
   } catch {}
   // Blog posts: counted live from the blog's RSS feed (every post, with its date), so the number never goes stale
-  let blogPosts = null, blogDates = [];
+  // and topics from the blog's index page (each post card carries data-tag="…")
+  let blogPosts = null, blogDates = [], blogLatest = null, blogTags = {};
   if (cfg.blogRepo) {
+    const raw = (file) => fetch(`https://api.github.com/repos/${cfg.blogRepo}/contents/${cfg.blogPath || "blog"}/${file}`,
+      { headers: { Authorization: `bearer ${token}`, Accept: "application/vnd.github.raw" } }).then((r) => (r.ok ? r.text() : null));
+    const unescape = (t) => t.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
     try {
-      const r = await fetch(`https://api.github.com/repos/${cfg.blogRepo}/contents/${cfg.blogPath || "blog"}/feed.xml`,
-        { headers: { Authorization: `bearer ${token}`, Accept: "application/vnd.github.raw" } });
-      if (r.ok) {
-        const xml = await r.text();
+      const xml = await raw("feed.xml");
+      if (xml) {
         blogDates = [...xml.matchAll(/<pubDate>([^<]+)<\/pubDate>/g)].map((m) => new Date(m[1]).toISOString().slice(0, 10));
         blogPosts = (xml.match(/<item>/g) ?? []).length;
+        const t = xml.match(/<item>\s*<title>([^<]+)<\/title>/);
+        if (t) blogLatest = unescape(t[1]).trim();
       }
+    } catch {}
+    try {
+      const html = await raw("index.html");
+      for (const m of html?.matchAll(/data-tag="([^"]+)"/g) ?? []) { const k = unescape(m[1]); blogTags[k] = (blogTags[k] ?? 0) + 1; }
     } catch {}
   }
   return {
-    blogPosts, blogDates,
+    blogPosts, blogDates, blogLatest, blogTags,
     name: u.name, login: u.login, createdAt: u.createdAt, avatar,
     followers: u.followers.totalCount,
     publicRepos: u.repositories.totalCount,
@@ -351,7 +359,7 @@ function monthChart(x, y, w, h) {
   }).join("");
   const sum = MONTHS.reduce((s, m) => s + m.count, 0);
   const dl = delta(last30, prev30, " · 30d"), b = dl ? badge(0, 0, dl[0], dl[1]) : null;
-  const range = "Last 12 months", rw = tw(range, 10) + 22;
+  const range = w < 360 ? "12 mo" : "Last 12 months", rw = tw(range, 10) + 22;
   return `${panel(x, y, w, h)}
   <rect x="${x + 12}" y="${y + 12}" width="${w - 24}" height="46" rx="10" fill="${INSET}" stroke="${LINE}" stroke-opacity=".04"/>
   <text class="t" x="${x + 26}" y="${y + 42}" font-size="20" letter-spacing="-.3">${fmt(sum)}</text>
@@ -362,34 +370,56 @@ function monthChart(x, y, w, h) {
   ${ticks}${bars}`;
 }
 
+// Donut panel. Default: blog posts by topic (live from the blog's index page);
+// falls back to languages of my public repos when there are no topics to count.
+function donutSpec() {
+  const tags = Object.entries(D.blogTags ?? {}).sort((a, b) => b[1] - a[1]);
+  if (tags.length) {
+    const n = tags.reduce((s, [, v]) => s + v, 0);
+    const items = tags.slice(0, 5).map(([name, value]) => ({ name, value }));
+    const rest = n - items.reduce((s, i) => s + i.value, 0);
+    if (rest) items.push({ name: "Other", value: rest });
+    const lead = items[0];
+    return {
+      title: "Writing", unit: `${n} posts`, items, total: n, center: fmt(n), centerLabel: "posts", tipValue: String(lead.value),
+      note: `${lead.name} leads with ${lead.value} of ${n} posts.${D.blogLatest ? ` Latest: ${D.blogLatest}` : ""}`,
+    };
+  }
+  const items = topLangs.map((l) => ({ name: l.name, value: l.weight }));
+  const n = items.reduce((s, i) => s + i.value, 0) || 1, lead = items[0] ?? { name: "—", value: 0 }, second = items[1];
+  return {
+    title: "Languages", unit: cfg.languageMode === "bytes" ? "by code" : `${n} repos`, items, total: n,
+    center: String(items.length), centerLabel: "languages", tipValue: `${Math.round((lead.value / n) * 100)}%`,
+    note: cfg.languageMode === "bytes"
+      ? `${lead.name} is ${Math.round((lead.value / n) * 100)}% of the code in my public repos${second ? `, then ${second.name}` : ""}.`
+      : `${lead.name} leads ${lead.value} of my ${n} most recent repos${second ? `; ${second.name} follows with ${second.value}` : ""}.`,
+  };
+}
+
 function donut(x, y, w, h) {
-  const cx = x + 60, cy = y + 112, r = 36, sw = 13, C = 2 * Math.PI * r, gapLen = topLangs.length > 1 ? 3 : 0;
+  const S = donutSpec();
+  const cx = x + 60, cy = y + 112, r = 36, sw = 13, C = 2 * Math.PI * r, gapLen = S.items.length > 1 ? 3 : 0;
   let acc = 0;
-  const segs = topLangs.map((l, i) => {
-    const len = (l.pct / 100) * C, d = Math.max(0.5, len - gapLen);
-    const s = `<circle class="in" style="animation-delay:${(0.1 + i * 0.08).toFixed(2)}s" cx="${cx}" cy="${cy}" r="${r}" stroke="${T.ramp[i] ?? "#2c2c2c"}" stroke-width="${sw}"
-      stroke-dasharray="${d.toFixed(2)} ${(C - d).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(l.name)} ${Math.round(l.pct)}%</title></circle>`;
-    acc += len; return s;
+  const segs = S.items.map((it, i) => {
+    const len = (it.value / S.total) * C, d = Math.max(0.5, len - gapLen);
+    const seg = `<circle class="in" style="animation-delay:${(0.1 + i * 0.08).toFixed(2)}s" cx="${cx}" cy="${cy}" r="${r}" stroke="${T.ramp[i] ?? "#2c2c2c"}" stroke-width="${sw}"
+      stroke-dasharray="${d.toFixed(2)} ${(C - d).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(it.name)}: ${it.value}</title></circle>`;
+    acc += len; return seg;
   }).join("");
-  const lead = topLangs[0] ?? { name: "—", pct: 0, weight: 0 };
-  const repoCount = langs.reduce((s, l) => s + l.weight, 0);
-  const tip = `● ${lead.name} ${Math.round(lead.pct)}%`, tipW = tw(tip, 9.5) + 16;
-  const legend = topLangs.map((l, i) => `<circle cx="${x + 120}" cy="${y + 72 + i * 17}" r="3.2" fill="${T.ramp[i] ?? "#2c2c2c"}"/>
-    <text class="t" x="${x + 129}" y="${y + 75.5 + i * 17}" font-size="9.5" fill="#cfcfcf">${esc(clip(l.name, 11))}</text>`).join("");
-  const second = topLangs[1];
-  const note = cfg.languageMode === "bytes"
-    ? `${lead.name} is ${Math.round(lead.pct)}% of the code in my public repos${second ? `, then ${second.name}` : ""}.`
-    : `${lead.name} leads ${lead.weight} of my ${repoCount} most recent repos${second ? `; ${second.name} follows with ${second.weight}` : ""}.`;
-  const noteLines = wrap(note, 33, 3);
-  const unit = cfg.languageMode === "bytes" ? "by code" : `${repoCount} repos`, uw = tw(unit, 9.5) + 18;
+  const lead = S.items[0] ?? { name: "—" };
+  const tip = `● ${lead.name} ${S.tipValue}`, tipW = tw(tip, 9.5) + 16;
+  const legend = S.items.map((it, i) => `<circle cx="${x + 120}" cy="${y + 72 + i * 17}" r="3.2" fill="${T.ramp[i] ?? "#2c2c2c"}"/>
+    <text class="t" x="${x + 129}" y="${y + 75.5 + i * 17}" font-size="9.5" fill="#cfcfcf">${esc(clip(it.name, 11))}<title>${esc(it.name)}: ${it.value}</title></text>`).join("");
+  const noteLines = wrap(S.note, 33, 3);
+  const uw = tw(S.unit, 9.5) + 18;
   return `${panel(x, y, w, h)}
-  <text class="t" x="${x + 16}" y="${y + 28}" font-size="13">Languages</text>
-  <g transform="translate(${x + w - 16 - uw} ${y + 13})"><rect width="${uw}" height="22" rx="7" fill="${A}"/><text class="t ink" x="${uw / 2}" y="14.6" font-size="9.5" text-anchor="middle">${esc(unit)}</text></g>
+  <text class="t" x="${x + 16}" y="${y + 28}" font-size="13">${esc(S.title)}</text>
+  <g transform="translate(${x + w - 16 - uw} ${y + 13})"><rect width="${uw}" height="22" rx="7" fill="${A}"/><text class="t ink" x="${uw / 2}" y="14.6" font-size="9.5" text-anchor="middle">${esc(S.unit)}</text></g>
   <rect x="${x + 12}" y="${y + 46}" width="${w - 24}" height="${h - 120}" rx="10" fill="${INSET}" fill-opacity=".6"/>
   <circle cx="${cx}" cy="${cy}" r="${r}" stroke="#262626" stroke-width="${sw}"/>${segs}
   <g transform="translate(${cx - tipW / 2} ${y + 56})"><rect width="${tipW}" height="18" rx="6" fill="${A}"/><text class="t ink" x="${tipW / 2}" y="12.4" font-size="9.5" text-anchor="middle">${esc(tip)}</text></g>
-  <text class="t" x="${cx}" y="${cy + 2}" font-size="13" text-anchor="middle">${topLangs.length}</text>
-  <text class="t mut" x="${cx}" y="${cy + 14}" font-size="8" text-anchor="middle">languages</text>
+  <text class="t" x="${cx}" y="${cy + 2}" font-size="13" text-anchor="middle">${esc(S.center)}</text>
+  <text class="t mut" x="${cx}" y="${cy + 14}" font-size="8" text-anchor="middle">${esc(S.centerLabel)}</text>
   ${legend}
   <rect x="${x + 12}" y="${y + h - 66}" width="${w - 24}" height="54" rx="10" fill="${INSET}" stroke="${LINE}" stroke-opacity=".05"/>
   ${noteLines.map((l, i) => `<text class="t" x="${x + 22}" y="${y + h - 46 + i * 13}" font-size="9.5" fill="#bdbdbd">${esc(l)}</text>`).join("")}`;
@@ -435,7 +465,7 @@ function weekdayHeat(x, y, w, h) {
   const q = (p) => nz[Math.min(nz.length - 1, Math.floor(p * nz.length))] ?? 1;
   const [q1, q2, q3] = [q(0.25), q(0.5), q(0.75)];
   const lvl = (c) => (c === 0 ? 0 : c > q3 ? 4 : c > q2 ? 3 : c > q1 ? 2 : 1);
-  const max = Math.max(...flat), gx = x + 44, gy = y + 52, cwid = (w - 58) / MONTHS.length, cell = cwid - 3, ch = 11, rstep = 14;
+  const max = Math.max(...flat), gx = x + 44, gy = y + 52, cwid = (w - 58) / MONTHS.length, cell = cwid - 3, rstep = Math.min(22, (h - 52 - 54) / 7), ch = rstep - 3;
   let hot = "";
   const cells = grid.map((col, mi) => col.map((c, di) => {
     const cx = gx + mi * cwid, cy = gy + di * rstep;
@@ -455,7 +485,7 @@ function weekdayHeat(x, y, w, h) {
   ${GRID.slice(1).map((c, i) => `<rect x="${x + w - 92 + i * 13}" y="${y + 19}" width="10" height="10" rx="2.5" fill="${c}"/>`).join("")}
   <text class="t mut" x="${x + w - 38}" y="${y + 27}" font-size="9">High</text>
   ${[0, 3, 6, 9].filter((i) => i < MONTHS.length).map((i) => `<text class="t mut" x="${gx + i * cwid}" y="${gy - 6}" font-size="9">${monthName(MONTHS[i].key)}</text>`).join("")}
-  ${DOW.map((d, i) => `<text class="t${i === topDow ? "" : " mut"}" x="${x + 16}" y="${gy + i * rstep + 9}" font-size="9">${d}</text>`).join("")}
+  ${DOW.map((d, i) => `<text class="t${i === topDow ? "" : " mut"}" x="${x + 16}" y="${gy + i * rstep + ch / 2 + 3.2}" font-size="9">${d}</text>`).join("")}
   <g class="in">${cells}</g>${hot}
   <rect x="${x + 12}" y="${y + h - 44}" width="${w - 24}" height="34" rx="9" fill="${INSET}"/>
   ${foot.map(([l, v], i) => `<text class="t mut" x="${x + 22 + i * fw}" y="${y + h - 30}" font-size="8.5">${l}</text><text class="t" x="${x + 22 + i * fw}" y="${y + h - 16}" font-size="11">${esc(v)}</text>`).join("")}`;
@@ -494,10 +524,10 @@ ${STYLE}
   ${header()}
   ${kpis(80, 96)}
   ${ledger(X0, r2, 210, 250)}
-  ${monthChart(X0 + 222, r2, 410, 250)}
+  ${weekdayHeat(X0 + 222, r2, 410, 250)}
   ${donut(X0 + 644, r2, 204, 250)}
   ${insight(X0, r3, 250, 200)}
-  ${weekdayHeat(X0 + 262, r3, 320, 200)}
+  ${monthChart(X0 + 262, r3, 320, 200)}
   ${ask(X0 + 594, r3, 254, 200)}
   <text class="t mut" x="${X1}" y="${H - 6}" font-size="8" text-anchor="end" opacity=".5">updated ${new Date().toISOString().slice(0, 10)}</text>
 </g>

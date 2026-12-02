@@ -1,28 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="413" height="180" viewBox="0 0 413 180" fill="none" role="img">
-<defs>
-  <pattern id="r0h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#fff" stroke-opacity=".028" stroke-width="1"/></pattern>
-  <clipPath id="r0c"><rect width="413" height="180" rx="28"/></clipPath>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="176" viewBox="0 0 440 176" fill="none" role="img"><g transform="translate(0 0)">
+<defs><clipPath id="r0c"><rect x=".5" y=".5" width="435" height="175" rx="16"/></clipPath></defs>
 <style>
-  .t{font-family:Urbanist,'Plus Jakarta Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#f2f2f2}
-  .mut{fill:#8a8a8a}.ink{fill:#141414}
-  .num{font-weight:300;letter-spacing:-1px}
+  .t{font-family:Urbanist,'Plus Jakarta Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  /* default text colour only where the element sets none, so fill="…" on a text element is respected */
+  text:not([fill]){fill:#f2f2f2}
+  .t.mut{fill:#8a8a8a}.t.ink{fill:#111111}.t.acc{fill:#c6f432}
+  .cap{font-size:9.5px;letter-spacing:1.3px;fill:#9c9c9c}
   .in{animation:in .6s cubic-bezier(.2,.7,.2,1) both}
   .up{transform-box:fill-box;transform-origin:bottom;animation:up .8s cubic-bezier(.2,.7,.2,1) both}
-  .rt{transform-box:fill-box;transform-origin:left;animation:rt .8s cubic-bezier(.2,.7,.2,1) both}
+  .live{animation:live 2.4s ease-in-out infinite}
   @keyframes in{from{opacity:0}to{opacity:1}}
   @keyframes up{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-  @keyframes rt{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<g clip-path="url(#r0c)"><rect width="413" height="180" fill="#1b1b1b"/><rect width="413" height="180" fill="url(#r0h)"/>
-  <text class="t mut" x="28" y="42" font-size="12">#01</text>
-  <text class="t" x="28" y="74" font-size="21" font-weight="500" letter-spacing="-.3">depower</text>
-  <text class="t mut" x="28" y="102" font-size="12">German power prices forecast every morning and</text><text class="t mut" x="28" y="119" font-size="12">scored in public, with an AI assistant.</text>
-  <g transform="translate(28 136)"><rect width="68.28" height="24" rx="12" fill="#3a3a3a"/>
-    <circle cx="13" cy="12" r="4" fill="#3572A5"/><text class="t" x="22" y="16" font-size="11">Python</text></g>
-  <g transform="translate(104.28 136)"><rect width="91.6" height="24" rx="12" fill="#c6f432"/><text class="t ink" x="45.8" y="16" font-size="10" font-weight="700" text-anchor="middle">LIVE · DAILY</text></g>
-  
-  <circle cx="363" cy="50" r="22" fill="#c6f432"/>
-  <path d="M357.5 55.5L368.5 44.5M359.26 44.5H368.5V53.74" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
-</svg>
+<g clip-path="url(#r0c)"><rect width="436" height="176" fill="#000000"/>
+  <text class="t cap" x="28" y="38">PROJECT 01</text>
+  <text class="t" x="28" y="70" font-size="21" letter-spacing="-.3">depower</text>
+  <text class="t mut" x="28" y="97" font-size="12">German power prices forecast every morning and</text><text class="t mut" x="28" y="114" font-size="12">scored in public, with an AI assistant.</text>
+  <g transform="translate(28 132)"><rect width="66.53999999999999" height="22" rx="7" fill="#0e0e0e" stroke="#ffffff" stroke-opacity=".08"/>
+    <circle cx="13" cy="11" r="3.5" fill="#3572A5"/><text class="t" x="22" y="15" font-size="10.5">Python</text></g>
+  <g transform="translate(102.53999999999999 132)"><rect width="80.11999999999999" height="18.5" rx="5" fill="#c6f432" fill-opacity=".14"/>
+    <text class="t" x="40.059999999999995" y="12.67" font-size="9.5" text-anchor="middle" fill="#c6f432">LIVE · DAILY</text></g>
+  <circle class="live" cx="192.65999999999997" cy="143" r="3" fill="#c6f432"/>
+  <circle cx="392" cy="44" r="16" fill="#c6f432"/>
+  <path d="M387.2 48.8L396.8 39.2M388.8 39.2H396.8V47.2" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x=".5" y=".5" width="435" height="175" rx="16" stroke="#ffffff" stroke-opacity=".11"/>
+</g></svg>

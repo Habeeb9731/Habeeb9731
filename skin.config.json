@@ -15,19 +15,25 @@
   "highlights": [
     {
       "label": "Live products",
-      "value": "5"
+      "value": "5",
+      "icon": "box",
+      "badge": "LIVE"
     },
     {
-      "label": "Interactions modelled",
-      "value": "23.2M"
+      "label": "Interactions",
+      "value": "23.2M",
+      "icon": "nodes",
+      "badge": "AnimeRec"
     },
     {
       "label": "Blog posts",
-      "source": "blogPosts"
+      "source": "blogPosts",
+      "icon": "pen"
     },
     {
       "label": "Public repos",
-      "source": "publicRepos"
+      "source": "publicRepos",
+      "icon": "repo"
     }
   ],
   "blogRepo": "Habeeb9731/abdul-habeeb-portfolio",
@@ -146,6 +152,39 @@
       "icon": "globe",
       "label": "Website",
       "value": "abdulhabeeb.com",
+      "url": "https://abdulhabeeb.com"
+    }
+  ],
+  "insight": "{5} live AI & data products, taken from raw data to the apps on top.",
+  "tabs": [
+    {
+      "icon": "grid",
+      "label": "Overview",
+      "url": "https://github.com/Habeeb9731"
+    },
+    {
+      "icon": "trend",
+      "label": "Projects",
+      "url": "#projects"
+    },
+    {
+      "icon": "pen",
+      "label": "Blog",
+      "url": "https://abdulhabeeb.com/blog"
+    },
+    {
+      "icon": "repo",
+      "label": "Repos",
+      "url": "https://github.com/Habeeb9731?tab=repositories"
+    },
+    {
+      "icon": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/abdulhabeeb9731/"
+    },
+    {
+      "icon": "globe",
+      "label": "Website",
       "url": "https://abdulhabeeb.com"
     }
   ]

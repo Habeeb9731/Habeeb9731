@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="146.66666666666666" height="44" viewBox="0 0 146.66666666666666 44" fill="none" role="img">
+<style>
+  .t{font-family:Urbanist,'Plus Jakarta Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  /* default text colour only where the element sets none, so fill="…" on a text element is respected */
+  text:not([fill]){fill:#f2f2f2}
+  .t.mut{fill:#8a8a8a}.t.ink{fill:#111111}.t.acc{fill:#c6f432}
+  .cap{font-size:9.5px;letter-spacing:1.3px;fill:#9c9c9c}
+  .in{animation:in .6s cubic-bezier(.2,.7,.2,1) both}
+  .up{transform-box:fill-box;transform-origin:bottom;animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+  .live{animation:live 2.4s ease-in-out infinite}
+  @keyframes in{from{opacity:0}to{opacity:1}}
+  @keyframes up{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><g transform="translate(0 0)">
+<rect x=".5" y=".5" width="139" height="43" rx="12" fill="#c6f432" stroke="#c6f432" stroke-opacity="1"/>
+<g transform="translate(33.988 14) scale(1.3333333333333333)" color="#111111" fill="none"><rect x="1.3" y="1.3" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="6.7" y="1.3" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="1.3" y="6.7" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="6.7" y="6.7" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.1"/></g>
+<text class="t" x="57.988" y="26.2" font-size="11.5" fill="#111111">Overview</text>
+</g></svg>

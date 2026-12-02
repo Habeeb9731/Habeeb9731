@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="146.66666666666666" height="44" viewBox="0 0 146.66666666666666 44" fill="none" role="img">
+<style>
+  .t{font-family:Urbanist,'Plus Jakarta Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  /* default text colour only where the element sets none, so fill="…" on a text element is respected */
+  text:not([fill]){fill:#f2f2f2}
+  .t.mut{fill:#8a8a8a}.t.ink{fill:#111111}.t.acc{fill:#c6f432}
+  .cap{font-size:9.5px;letter-spacing:1.3px;fill:#9c9c9c}
+  .in{animation:in .6s cubic-bezier(.2,.7,.2,1) both}
+  .up{transform-box:fill-box;transform-origin:bottom;animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+  .live{animation:live 2.4s ease-in-out infinite}
+  @keyframes in{from{opacity:0}to{opacity:1}}
+  @keyframes up{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><g transform="translate(5.333333333333371 0)">
+<rect x=".5" y=".5" width="139" height="43" rx="12" fill="#000000" stroke="#ffffff" stroke-opacity="0.11"/>
+<g transform="translate(33.988 14) scale(1.3333333333333333)" color="#9a9a9a" fill="none"><rect x="1" y="1" width="10" height="10" rx="2" fill="currentColor"/><path d="M3.4 5.1v3.6M3.4 3.4v.1M5.4 8.7V5.1m0 1.6c0-.9.6-1.7 1.5-1.7s1.3.6 1.3 1.6v2.1" stroke="#000000" stroke-width="1.15" stroke-linecap="round"/></g>
+<text class="t" x="57.988" y="26.2" font-size="11.5" fill="#cfcfcf">LinkedIn</text>
+</g></svg>

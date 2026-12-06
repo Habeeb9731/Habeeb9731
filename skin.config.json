@@ -100,11 +100,12 @@
       "description": "Formula 1 races, telemetry and tyre strategy on OpenF1 data, with an AI race analyst."
     },
     {
-      "repo": "autonomous-data-analyst",
-      "title": "Autonomous Data Analyst",
-      "url": "https://autonomous-data-analyst.abdulhabeeb.com",
-      "tag": "LIVE",
-      "description": "Upload a dataset, get a quality report, findings and charts. Deterministic profiling."
+      "repo": "ruhryouth",
+      "title": "RuhrYouth",
+      "url": "https://ruhryouth.eu",
+      "tag": "LIVE · TECH LEAD",
+      "description": "Bilingual site helping young people in the Ruhr find European youth projects and apply.",
+      "language": "JavaScript"
     }
   ],
   "intro": "Data Science, AI & Full-Stack Developer in Saarbrücken, Germany, and M.Sc. student in Data Science and AI at Saarland University. I take ideas from raw data to products people use: models, pipelines, and the web apps on top.",

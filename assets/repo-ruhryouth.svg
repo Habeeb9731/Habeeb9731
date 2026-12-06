@@ -16,13 +16,13 @@
 </style>
 <g clip-path="url(#r3c)"><rect width="436" height="176" fill="#000000"/>
   <text class="t cap" x="28" y="38">PROJECT 04</text>
-  <text class="t" x="28" y="70" font-size="21" letter-spacing="-.3">Autonomous Data Analyst</text>
-  <text class="t mut" x="28" y="97" font-size="12">Upload a dataset, get a quality report, findings</text><text class="t mut" x="28" y="114" font-size="12">and charts. Deterministic profiling.</text>
-  <g transform="translate(28 132)"><rect width="66.53999999999999" height="22" rx="7" fill="#0e0e0e" stroke="#ffffff" stroke-opacity=".08"/>
-    <circle cx="13" cy="11" r="3.5" fill="#3572A5"/><text class="t" x="22" y="15" font-size="10.5">Python</text></g>
-  <g transform="translate(102.53999999999999 132)"><rect width="36.04" height="18.5" rx="5" fill="#c6f432" fill-opacity=".14"/>
-    <text class="t" x="18.02" y="12.67" font-size="9.5" text-anchor="middle" fill="#c6f432">LIVE</text></g>
-  <circle class="live" cx="148.57999999999998" cy="143" r="3" fill="#c6f432"/>
+  <text class="t" x="28" y="70" font-size="21" letter-spacing="-.3">RuhrYouth</text>
+  <text class="t mut" x="28" y="97" font-size="12">Bilingual site helping young people in the Ruhr</text><text class="t mut" x="28" y="114" font-size="12">find European youth projects and apply.</text>
+  <g transform="translate(28 132)"><rect width="90.9" height="22" rx="7" fill="#0e0e0e" stroke="#ffffff" stroke-opacity=".08"/>
+    <circle cx="13" cy="11" r="3.5" fill="#f1e05a"/><text class="t" x="22" y="15" font-size="10.5">JavaScript</text></g>
+  <g transform="translate(126.9 132)"><rect width="102.16" height="18.5" rx="5" fill="#c6f432" fill-opacity=".14"/>
+    <text class="t" x="51.08" y="12.67" font-size="9.5" text-anchor="middle" fill="#c6f432">LIVE · TECH LEAD</text></g>
+  <circle class="live" cx="239.06" cy="143" r="3" fill="#c6f432"/>
   <circle cx="392" cy="44" r="16" fill="#c6f432"/>
   <path d="M387.2 48.8L396.8 39.2M388.8 39.2H396.8V47.2" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
 <rect x=".5" y=".5" width="435" height="175" rx="16" stroke="#ffffff" stroke-opacity=".11"/>

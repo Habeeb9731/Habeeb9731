@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="146.667" height="44" fill="none" role="img" viewBox="0 0 146.667 44"><style>@keyframes live{0%{opacity:1}50%{opacity:.35}}.t{font-family:Urbanist,&apos;Plus Jakarta Sans&apos;,Inter,-apple-system,BlinkMacSystemFont,&apos;Segoe UI&apos;,Helvetica,Arial,sans-serif}text:not([fill]){fill:#f2f2f2}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><g transform="translate(6.6666666666667425 0)"><rect width="139" height="43" x=".5" y=".5" fill="#000" stroke="#fff" stroke-opacity=".11" rx="12"/><g fill="none" color="#9a9a9a" transform="translate(36.9895 14) scale(1.3333333333333333)"><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.1"/><path stroke="currentColor" stroke-width="1.1" d="M1.4 6h9.2M6 1.4c1.4 1.3 2 2.9 2 4.6s-.6 3.3-2 4.6M6 1.4C4.6 2.7 4 4.3 4 6s.6 3.3 2 4.6"/></g><text x="60.989" y="26.2" fill="#cfcfcf" class="t" font-size="11.5">Website</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="146.66666666666666" height="44" viewBox="0 0 146.66666666666666 44" fill="none" role="img">
+<style>
+  .t{font-family:Urbanist,'Plus Jakarta Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  /* default text colour only where the element sets none, so fill="…" on a text element is respected */
+  text:not([fill]){fill:#f2f2f2}
+  .t.mut{fill:#8a8a8a}.t.ink{fill:#111111}.t.acc{fill:#c6f432}
+  .cap{font-size:9.5px;letter-spacing:1.3px;fill:#9c9c9c}
+  .in{animation:in .6s cubic-bezier(.2,.7,.2,1) both}
+  .up{transform-box:fill-box;transform-origin:bottom;animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+  .live{animation:live 2.4s ease-in-out infinite}
+  @keyframes in{from{opacity:0}to{opacity:1}}
+  @keyframes up{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><g transform="translate(6.6666666666667425 0)">
+<rect x=".5" y=".5" width="139" height="43" rx="12" fill="#000000" stroke="#ffffff" stroke-opacity="0.11"/>
+<g transform="translate(36.9895 14) scale(1.3333333333333333)" color="#9a9a9a" fill="none"><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.1"/><path d="M1.4 6h9.2M6 1.4c1.4 1.3 2 2.9 2 4.6s-.6 3.3-2 4.6M6 1.4C4.6 2.7 4 4.3 4 6s.6 3.3 2 4.6" stroke="currentColor" stroke-width="1.1"/></g>
+<text class="t" x="60.9895" y="26.2" font-size="11.5" fill="#cfcfcf">Website</text>
+</g></svg>

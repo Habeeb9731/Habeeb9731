@@ -4,7 +4,7 @@
   .t{font-family:Urbanist,'Plus Jakarta Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
   /* default text colour only where the element sets none, so fill="…" on a text element is respected */
   text:not([fill]){fill:#f2f2f2}
-  .t.mut{fill:#8a8a8a}.t.ink{fill:#111111}.t.acc{fill:#c6f432}
+  .t.mut{fill:#8a8a8a}.t.ink{fill:#111111}.t.acc{fill:#ffda22}
   .cap{font-size:9.5px;letter-spacing:1.3px;fill:#9c9c9c}
   .in{animation:in .6s cubic-bezier(.2,.7,.2,1) both}
   .up{transform-box:fill-box;transform-origin:bottom;animation:up .8s cubic-bezier(.2,.7,.2,1) both}
@@ -15,11 +15,11 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <g clip-path="url(#lk0c)"><rect width="288" height="92" fill="#000000"/>
-  <rect x="20" y="22" width="34" height="34" rx="10" fill="#c6f432" fill-opacity=".14"/>
-  <g transform="translate(27.5 29.5) scale(1.6)" color="#c6f432" fill="none"><rect x="1.2" y="2.4" width="9.6" height="7.2" rx="1.6" stroke="currentColor" stroke-width="1.1"/><path d="m1.8 3.4 4.2 3.1 4.2-3.1" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></g>
+  <rect x="20" y="22" width="34" height="34" rx="10" fill="#ffda22" fill-opacity=".14"/>
+  <g transform="translate(27.5 29.5) scale(1.6)" color="#ffda22" fill="none"><rect x="1.2" y="2.4" width="9.6" height="7.2" rx="1.6" stroke="currentColor" stroke-width="1.1"/><path d="m1.8 3.4 4.2 3.1 4.2-3.1" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></g>
   <text class="t cap" x="66" y="35">EMAIL</text>
   <text class="t" x="66" y="54" font-size="13">hello@abdulhabeeb.com</text>
-  <circle cx="254" cy="39" r="12" fill="#c6f432"/>
+  <circle cx="254" cy="39" r="12" fill="#ffda22"/>
   <path d="M250.4 42.6L257.6 35.4M251.6 35.4H257.6V41.4" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
 <rect x=".5" y=".5" width="287" height="91" rx="16" stroke="#ffffff" stroke-opacity=".11"/>
 </g></svg>

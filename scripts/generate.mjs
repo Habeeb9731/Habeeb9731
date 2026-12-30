@@ -2,7 +2,7 @@
 // GitHub profile skin generator — zero dependencies (Node 18+).
 //   Live:     GITHUB_TOKEN=... node scripts/generate.mjs
 //   Offline:  node scripts/generate.mjs --data data/snapshot.json
-import { headerCard, projectCard } from "./portfolio.mjs";
+import { headerCard, projectCard, yellow } from "./portfolio.mjs";
 import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,6 +14,7 @@ const cfg = JSON.parse(await readFile(join(ROOT, "skin.config.json"), "utf8"));
 const FEATURED = (cfg.featured ?? []).map((f) => (typeof f === "string" ? { repo: f } : f));
 
 const THEMES = {
+  yellow: { accent: yellow, ramp: [yellow, "#bba11b", "#887518", "#666", "#444", "#333"], grid: ["#161616", "#514817", "#8b7913", "#c5a919", yellow] },
   lime:  { accent: "#c6f432", ramp: ["#c6f432", "#8fb52a", "#5c7520", "#5a5a5a", "#3f3f3f", "#2c2c2c"], grid: ["#161616", "#3a4519", "#62801f", "#97c02b", "#c6f432"] },
   mint:  { accent: "#7cf2c2", ramp: ["#7cf2c2", "#4fb58c", "#2f7d60", "#5a5a5a", "#3f3f3f", "#2c2c2c"], grid: ["#161616", "#1d4536", "#2f7d60", "#55c193", "#7cf2c2"] },
   coral: { accent: "#ff8a65", ramp: ["#ff8a65", "#c0654a", "#8a4632", "#5a5a5a", "#3f3f3f", "#2c2c2c"], grid: ["#161616", "#4a2a20", "#8a4632", "#d0684a", "#ff8a65"] },
@@ -206,7 +207,7 @@ const arrowBtn = (cx, cy, r = 11) => `<circle cx="${cx}" cy="${cy}" r="${r}" fil
 function badge(x, y, text, tone = "note", size = 9.5) {
   const arrow = tone === "up" ? "▲ " : tone === "down" ? "▼ " : "";
   const label = arrow + text, w = tw(label, size) + 14, h = size + 9;
-  const fg = tone === "down" ? "#ff6b6b" : A;
+  const fg = tone === "down" ? "#ffffff" : A;
   return { w, svg: `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="5" fill="${fg}" fill-opacity=".14"/>
     <text class="t" x="${w / 2}" y="${h / 2 + size * 0.36}" font-size="${size}" text-anchor="middle" fill="${fg}">${esc(label)}</text></g>` };
 }
@@ -571,9 +572,10 @@ await mkdir(OUT, { recursive: true });
 const files = { "profile.svg": headerCard(cfg, esc), "dashboard.svg": dashboard() };
 TABS.forEach((t, i) => (files[`tab-${t.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.svg`] = tabCard(t, i)));
 for (const [index, project] of FEATURED.entries()) {
-  const mockup = (suffix) => readFile(join(ROOT, "mockups", project.repo + suffix + ".jpg"), "base64");
-  const [desktop, mobile] = await Promise.all([mockup(""), mockup("-mobile")]);
-  files[`repo-${project.repo}.svg`] = projectCard(project, index, esc, wrap, desktop, mobile);
+  const images = await Promise.all(project.scenes.map(({image}) =>
+    readFile(join(ROOT, "mockups", image + ".jpg"), "base64")
+  ));
+  files[`repo-${project.repo}.svg`] = projectCard(project, index, esc, wrap, images);
 }
 files["about.svg"] = aboutCard();
 (cfg.links ?? []).forEach((l, i) => (files[`link-${l.label.toLowerCase()}.svg`] = linkCard(l, i)));
@@ -592,7 +594,7 @@ console.log(`wrote ${Object.keys(files).length} cards · ${total} contributions 
   const site = `https://${cfg.website}`;
   const cards = FEATURED.map((f, i) => {
     const href = f.url ?? `https://github.com/${cfg.login}/${f.repo}`;
-    return `<a href="${href}">${img(`repo-${f.repo}.svg`, `${f.title ?? f.repo}: ${f.description ?? ""}`, i === 0 ? "100%" : share(2))}</a>`;
+    return `<a href="${href}">${img(`repo-${f.repo}.svg`, `${f.title ?? f.repo}: ${f.scenes.map(scene => scene.caption).join(" ")}`, i === 0 ? "100%" : share(2))}</a>`;
   });
   const rows = cards.slice(0, 1);
   for (let i = 1; i < cards.length; i += 2) rows.push(cards.slice(i, i + 2).join(""));

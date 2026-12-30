@@ -5,7 +5,7 @@
   "location": "Saarbrücken, DE",
   "website": "abdulhabeeb.com",
   "badge": "OPEN TO WORK",
-  "theme": "lime",
+  "theme": "yellow",
   "focus": [
     "Machine learning",
     "LLM apps",
@@ -84,7 +84,20 @@
       "tag": "LIVE · DAILY",
       "description": "Forecast German electricity prices and see how they compare with auction results.",
       "language": "Python",
-      "color": "#ff733e"
+      "scenes": [
+        {
+          "image": "depower-home",
+          "caption": "Check tomorrow’s hourly electricity prices in Germany."
+        },
+        {
+          "image": "depower-ev",
+          "caption": "Find the cheapest hours to charge your EV."
+        },
+        {
+          "image": "depower-track",
+          "caption": "Compare the forecast with actual auction prices."
+        }
+      ]
     },
     {
       "repo": "voltroute",
@@ -93,7 +106,20 @@
       "tag": "LIVE",
       "description": "Plan charging stops in Germany using weather and battery data.",
       "language": "TypeScript",
-      "color": "#7054eb"
+      "scenes": [
+        {
+          "image": "voltroute-garage",
+          "caption": "Pick your EV to set the battery size and driving range."
+        },
+        {
+          "image": "voltroute-home",
+          "caption": "Enter a route to see where to charge and for how long."
+        },
+        {
+          "image": "voltroute-simulator",
+          "caption": "Change the weather to see how much battery you’ll have left."
+        }
+      ]
     },
     {
       "repo": "apex-f1-analytics",
@@ -101,14 +127,40 @@
       "url": "https://apex.abdulhabeeb.com",
       "tag": "LIVE",
       "description": "Compare lap telemetry and tyre strategies with OpenF1 data.",
-      "color": "#ffca41"
+      "scenes": [
+        {
+          "image": "apex-race-result",
+          "caption": "See who won the race and how far behind each driver finished."
+        },
+        {
+          "image": "apex-telemetry",
+          "caption": "Compare two drivers’ speeds through each corner."
+        },
+        {
+          "image": "apex-tyres",
+          "caption": "Follow each driver’s tyre changes lap by lap."
+        }
+      ]
     },
     {
       "repo": "my-room",
       "title": "My Room",
       "url": "https://homerender.abdulhabeeb.com",
       "description": "Control 16 real devices from a 3D model of my bedroom.",
-      "color": "#46cbb6"
+      "scenes": [
+        {
+          "image": "my-room-home",
+          "caption": "Control 16 real devices from a 3D model of my bedroom."
+        },
+        {
+          "image": "my-room-movie",
+          "caption": "Choose Movie mode to dim the lights around the screen."
+        },
+        {
+          "image": "my-room-galaxy",
+          "caption": "Switch on the galaxy projector to light up the walls."
+        }
+      ]
     },
     {
       "repo": "anime-recommender",
@@ -116,7 +168,20 @@
       "url": "https://anime.abdulhabeeb.com",
       "tag": "LIVE",
       "description": "Find your next anime with a model trained on 23M list interactions.",
-      "color": "#fa93b9"
+      "scenes": [
+        {
+          "image": "anime-onboarding",
+          "caption": "Pick a few anime you’ve enjoyed to teach the model your taste."
+        },
+        {
+          "image": "anime-overview",
+          "caption": "See picks tailored to your taste using 23 million list entries."
+        },
+        {
+          "image": "anime-detail",
+          "caption": "Open a pick to read the synopsis and check its rating."
+        }
+      ]
     }
   ],
   "intro": "I study Data Science and AI at Saarland University and work with transportation data at FGVT. My projects range from electricity forecasting to a 3D controller for my bedroom.",

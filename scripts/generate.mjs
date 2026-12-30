@@ -201,8 +201,6 @@ ${STYLE}
 <rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="16" stroke="${LINE}" stroke-opacity=".11"/>
 </g></svg>`;
 }
-const arrowBtn = (cx, cy, r = 11) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${A}"/>
-  <path d="M${cx - r * 0.3} ${cy + r * 0.3}L${cx + r * 0.3} ${cy - r * 0.3}M${cx - r * 0.2} ${cy - r * 0.3}H${cx + r * 0.3}V${cy + r * 0.2}" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
 // delta / note badge: tone "up" (lime ▲), "down" (red ▼) or "note" (lime tint, no arrow)
 function badge(x, y, text, tone = "note", size = 9.5) {
   const arrow = tone === "up" ? "▲ " : tone === "down" ? "▼ " : "";
@@ -309,7 +307,7 @@ function kpis(y, h) {
     return `<g class="in" style="animation-delay:${(i * 0.06).toFixed(2)}s">${panel(x, y, w, h)}
       ${icon(s.icon ?? "box", x + 16, y + 21, "#9c9c9c")}
       <text class="t cap" x="${x + 34}" y="${y + 30.5}">${esc(s.label.toUpperCase())}</text>
-      ${arrowBtn(x + w - 24, y + 27)}
+
       <text class="t" x="${x + 16}" y="${y + h - 22}" font-size="28" letter-spacing="-.6">${esc(s.value)}</text>
       ${b ? b.svg : ""}</g>`;
   }).join("");
@@ -563,7 +561,7 @@ function linkCard(l, i) {
   ${icon(l.icon, 27.5, 29.5, A, 1.6).replace('stroke="#262626"', `stroke="${PANEL}"`)}
   <text class="t cap" x="66" y="35">${esc(l.label.toUpperCase())}</text>
   <text class="t" x="66" y="54" font-size="13">${esc(clip(l.value, 24))}</text>
-  ${arrowBtn(w - 34, 39, 12)}`;
+`;
   return card(w, h, body, "lk" + i, sl);
 }
 

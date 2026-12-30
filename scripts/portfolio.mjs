@@ -1,18 +1,24 @@
+import { readFile } from "node:fs/promises";
+
+const faces = await Promise.all([400, 500].map(async weight => {
+  const file = new URL(`../fonts/dm-sans-${weight}.woff2`, import.meta.url);
+  const data = await readFile(file, "base64");
+  return `@font-face{font-family:"DM Sans";font-weight:${weight};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
+}));
+
 export const yellow = "#ffda22";
 const ink = "#000";
 const repeat = (count, draw) => Array.from({length: count}, (_, i) => draw(i)).join("");
 const rect = (x,y,w,h,r,color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`;
 const dot = (x,y,r,color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
-const arrow = (x,y) => `<path d="M${x} ${y}l18 -18m-17 0h17v17" stroke="black" fill="none" stroke-width="3" stroke-linecap="round"/>`;
-
-function panel(width,height,body,animation="") {
+function panel(width,height,body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
 <style>
-text{font-family:Arial,Helvetica,sans-serif;fill:currentColor}
-.title{font-weight:bold;letter-spacing:-1.5px}
+${faces.join("")}
+text{font-family:"DM Sans",Arial,Helvetica,sans-serif;fill:currentColor}
+.title{font-weight:500;letter-spacing:-1.5px}
 
-${animation}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
 </style>
 ${body}
 </svg>`;
@@ -39,7 +45,7 @@ export function headerCard(cfg,esc) {
     <g color="white">
       ${rect(23,314,50,50,12,yellow)}
       <g stroke="${ink}" stroke-width="2" fill="none"><circle cx="48" cy="339" r="15"/><ellipse cx="48" cy="339" rx="7" ry="15"/><path d="M33 339h30"/></g>
-      <text x="91" y="348" font-size="26" font-weight="bold">${esc(cfg.website)}</text>
+      <text x="91" y="348" font-size="26" font-weight="500">${esc(cfg.website)}</text>
       ${button(719,312,"Visit portfolio",218)}
     </g>`);
 }
@@ -47,7 +53,7 @@ export function headerCard(cfg,esc) {
 function button(x,y,label,width) {
   return `<g transform="translate(${x} ${y})">
     ${rect(0,0,width,54,27,yellow)}
-    <text x="22" y="35" font-size="22" font-weight="bold" color="black">${label}</text>
-    ${arrow(width-43,36)}
+    <text x="${width/2}" text-anchor="middle" y="35" font-size="22" font-weight="500" color="black">${label}</text>
+
   </g>`;
 }

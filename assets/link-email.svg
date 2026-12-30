@@ -19,7 +19,6 @@
   <g transform="translate(27.5 29.5) scale(1.6)" color="#ffda22" fill="none"><rect x="1.2" y="2.4" width="9.6" height="7.2" rx="1.6" stroke="currentColor" stroke-width="1.1"/><path d="m1.8 3.4 4.2 3.1 4.2-3.1" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></g>
   <text class="t cap" x="66" y="35">EMAIL</text>
   <text class="t" x="66" y="54" font-size="13">hello@abdulhabeeb.com</text>
-  <circle cx="254" cy="39" r="12" fill="#ffda22"/>
-  <path d="M250.4 42.6L257.6 35.4M251.6 35.4H257.6V41.4" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
 <rect x=".5" y=".5" width="287" height="91" rx="16" stroke="#ffffff" stroke-opacity=".11"/>
 </g></svg>

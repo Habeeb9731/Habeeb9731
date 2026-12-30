@@ -2,11 +2,11 @@
 
 ## Projects
 
-<a href="https://depower.abdulhabeeb.com"><img src="previews/german-day-ahead-forecast.webp?v=my9yl0uh" alt="depower: Forecast German electricity prices and see how they compare with auction results." width="100%"/></a>
+<a href="https://depower.abdulhabeeb.com"><img src="previews/german-day-ahead-forecast-demo.webp?v=my9yl0uh" alt="depower: Forecast German electricity prices and see how they compare with auction results." width="100%"/></a>
 
-<a href="https://voltev.abdulhabeeb.com"><img src="previews/voltroute.webp?v=my9yl0uh" alt="VoltRoute: Plan charging stops in Germany using weather and battery data." width="49%"/></a> <a href="https://apex.abdulhabeeb.com"><img src="previews/apex-f1-analytics.webp?v=my9yl0uh" alt="APEX F1 Analytics: Compare lap telemetry and tyre strategies with OpenF1 data." width="49%"/></a>
+<a href="https://voltev.abdulhabeeb.com"><img src="previews/voltroute-demo.webp?v=my9yl0uh" alt="VoltRoute: Plan charging stops in Germany using weather and battery data." width="49%"/></a> <a href="https://apex.abdulhabeeb.com"><img src="previews/apex-f1-analytics-demo.webp?v=my9yl0uh" alt="APEX F1 Analytics: Compare lap telemetry and tyre strategies with OpenF1 data." width="49%"/></a>
 
-<a href="https://homerender.abdulhabeeb.com"><img src="previews/my-room.webp?v=my9yl0uh" alt="My Room: Control 16 real devices from a 3D model of my bedroom." width="49%"/></a> <a href="https://anime.abdulhabeeb.com"><img src="previews/anime-recommender.webp?v=my9yl0uh" alt="AnimeRec: Find your next anime with a model trained on 23M list interactions." width="49%"/></a>
+<a href="https://homerender.abdulhabeeb.com"><img src="previews/my-room-demo.webp?v=my9yl0uh" alt="My Room: Control 16 real devices from a 3D model of my bedroom." width="49%"/></a> <a href="https://anime.abdulhabeeb.com"><img src="previews/anime-recommender-demo.webp?v=my9yl0uh" alt="AnimeRec: Find your next anime with a model trained on 23M list interactions." width="49%"/></a>
 
 **Source code** · [depower](https://github.com/Habeeb9731/german-day-ahead-forecast) · [APEX F1 Analytics](https://github.com/Habeeb9731/apex-f1-analytics) · [AnimeRec](https://github.com/Habeeb9731/anime-recommender)
 

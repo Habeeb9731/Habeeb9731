@@ -586,7 +586,7 @@ console.log(`wrote ${Object.keys(files).length} cards · ${total} contributions 
   const site = `https://${cfg.website}`;
   const cards = FEATURED.map((f, i) => {
     const href = f.url ?? `https://github.com/${cfg.login}/${f.repo}`;
-    return `<a href="${href}">${img(`previews/${f.repo}.webp`, `${f.title ?? f.repo}: ${f.description}`, i === 0 ? "100%" : "49%")}</a>`;
+    return `<a href="${href}">${img(`previews/${f.repo}-demo.webp`, `${f.title ?? f.repo}: ${f.description}`, i === 0 ? "100%" : "49%")}</a>`;
   });
   const rows = cards.slice(0, 1);
   for (let i = 1; i < cards.length; i += 2) rows.push(cards.slice(i, i + 2).join(" "));

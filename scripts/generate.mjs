@@ -2,7 +2,7 @@
 // GitHub profile skin generator — zero dependencies (Node 18+).
 //   Live:     GITHUB_TOKEN=... node scripts/generate.mjs
 //   Offline:  node scripts/generate.mjs --data data/snapshot.json
-import { headerCard, projectCard, yellow } from "./portfolio.mjs";
+import { headerCard, yellow } from "./portfolio.mjs";
 import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -571,12 +571,6 @@ function linkCard(l, i) {
 await mkdir(OUT, { recursive: true });
 const files = { "profile.svg": headerCard(cfg, esc), "dashboard.svg": dashboard() };
 TABS.forEach((t, i) => (files[`tab-${t.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.svg`] = tabCard(t, i)));
-for (const [index, project] of FEATURED.entries()) {
-  const images = await Promise.all(project.scenes.map(({image}) =>
-    readFile(join(ROOT, "mockups", image + ".jpg"), "base64")
-  ));
-  files[`repo-${project.repo}.svg`] = projectCard(project, index, esc, wrap, images);
-}
 files["about.svg"] = aboutCard();
 (cfg.links ?? []).forEach((l, i) => (files[`link-${l.label.toLowerCase()}.svg`] = linkCard(l, i)));
 // drop cards this version no longer makes (avatar files and anything not .svg are left alone)
@@ -590,14 +584,14 @@ console.log(`wrote ${Object.keys(files).length} cards · ${total} contributions 
   const v = Date.now().toString(36);
   // n images that fill a row exactly (rounded down a hair so rounding never wraps the last one)
   const share = (n) => `${Math.floor((100 / n) * 1e4) / 1e4}%`;
-  const img = (file, alt, width) => `<img src="assets/${file}?v=${v}" alt="${esc(alt)}" width="${width}"/>`;
+  const img = (file, alt, width) => `<img src="${file.startsWith("previews/") ? "" : "assets/"}${file}?v=${v}" alt="${esc(alt)}" width="${width}"/>`;
   const site = `https://${cfg.website}`;
   const cards = FEATURED.map((f, i) => {
     const href = f.url ?? `https://github.com/${cfg.login}/${f.repo}`;
-    return `<a href="${href}">${img(`repo-${f.repo}.svg`, `${f.title ?? f.repo}: ${f.scenes.map(scene => scene.caption).join(" ")}`, i === 0 ? "100%" : share(2))}</a>`;
+    return `<a href="${href}">${img(`previews/${f.repo}.webp`, `${f.title ?? f.repo}: ${f.description}`, i === 0 ? "100%" : "49%")}</a>`;
   });
   const rows = cards.slice(0, 1);
-  for (let i = 1; i < cards.length; i += 2) rows.push(cards.slice(i, i + 2).join(""));
+  for (let i = 1; i < cards.length; i += 2) rows.push(cards.slice(i, i + 2).join(" "));
   // a tab's url may be an in-page anchor such as #projects
   const tabs = TABS.map((t) => `<a href="${t.url}">${img(`tab-${t.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.svg`, t.label, share(TABS.length))}</a>`);
   const links = (cfg.links ?? []).map((l) => `<a href="${l.url}">${img(`link-${l.label.toLowerCase()}.svg`, `${l.label}: ${l.value}`, share((cfg.links ?? []).length))}</a>`);

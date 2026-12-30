@@ -82,33 +82,44 @@
       "title": "depower",
       "url": "https://depower.abdulhabeeb.com",
       "tag": "LIVE · DAILY",
-      "description": "German power prices forecast every morning and scored in public, with an AI assistant.",
-      "language": "Python"
+      "description": "Forecast German electricity prices and see how they compare with auction results.",
+      "language": "Python",
+      "color": "#ff733e"
     },
     {
       "repo": "voltroute",
       "title": "VoltRoute",
       "url": "https://voltev.abdulhabeeb.com",
       "tag": "LIVE",
-      "description": "Battery-aware EV route planner for Germany: charging stops from real roads and weather.",
-      "language": "TypeScript"
+      "description": "Plan charging stops in Germany using weather and battery data.",
+      "language": "TypeScript",
+      "color": "#7054eb"
     },
     {
       "repo": "apex-f1-analytics",
       "title": "APEX F1 Analytics",
       "url": "https://apex.abdulhabeeb.com",
       "tag": "LIVE",
-      "description": "Formula 1 races, telemetry and tyre strategy on OpenF1 data, with an AI race analyst."
+      "description": "Compare lap telemetry and tyre strategies with OpenF1 data.",
+      "color": "#ffca41"
+    },
+    {
+      "repo": "my-room",
+      "title": "My Room",
+      "url": "https://homerender.abdulhabeeb.com",
+      "description": "Control 16 real devices from a 3D model of my bedroom.",
+      "color": "#46cbb6"
     },
     {
       "repo": "anime-recommender",
       "title": "AnimeRec",
       "url": "https://anime.abdulhabeeb.com",
       "tag": "LIVE",
-      "description": "Hybrid recommender for new titles and visitors · +63% NDCG@10 vs recent popularity."
+      "description": "Find your next anime with a model trained on 23M list interactions.",
+      "color": "#fa93b9"
     }
   ],
-  "intro": "Data Science, AI & Full-Stack Developer in Saarbrücken, Germany, and M.Sc. student in Data Science and AI at Saarland University. I take ideas from raw data to products people use: models, pipelines, and the web apps on top.",
+  "intro": "I study Data Science and AI at Saarland University and work with transportation data at FGVT. My projects range from electricity forecasting to a 3D controller for my bedroom.",
   "contacts": [
     {
       "icon": "github",

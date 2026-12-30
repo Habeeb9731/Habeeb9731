@@ -2,6 +2,7 @@
 // GitHub profile skin generator — zero dependencies (Node 18+).
 //   Live:     GITHUB_TOKEN=... node scripts/generate.mjs
 //   Offline:  node scripts/generate.mjs --data data/snapshot.json
+import { headerCard, projectCard } from "./portfolio.mjs";
 import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -536,27 +537,6 @@ ${STYLE}
 }
 
 // ---------- cards under the dashboard ----------
-const LANG_COLORS = { Python: "#3572A5", TypeScript: "#3178c6", JavaScript: "#f1e05a" };
-function repoCard(f, idx) {
-  const r = D.repos.find((x) => x.name.toLowerCase() === f.repo.toLowerCase()) ?? { name: f.repo };
-  const sl = slot(2, idx % 2), w = sl.w, h = 176;
-  const desc = f.description ?? cfg.descriptionOverrides?.[r.name] ?? r.description ?? (r.language ? `A ${r.language} project.` : "");
-  const lines = wrap(desc, 50, 2);
-  const lang = f.language ?? r.language ?? "Repo";
-  const lw = tw(lang, 10.5) + 30;
-  const tag = f.tag ? badge(28 + lw + 8, h - 44, f.tag, "note", 9.5) : null;
-  const body = `
-  <text class="t cap" x="28" y="38">PROJECT ${String(idx + 1).padStart(2, "0")}</text>
-  <text class="t" x="28" y="70" font-size="21" letter-spacing="-.3">${esc(clip(f.title ?? r.name, 28))}</text>
-  ${lines.map((l, i) => `<text class="t mut" x="28" y="${97 + i * 17}" font-size="12">${esc(l)}</text>`).join("")}
-  <g transform="translate(28 ${h - 44})"><rect width="${lw}" height="22" rx="7" fill="${INSET}" stroke="${LINE}" stroke-opacity=".08"/>
-    <circle cx="13" cy="11" r="3.5" fill="${(f.language && LANG_COLORS[f.language]) || r.color || A}"/><text class="t" x="22" y="15" font-size="10.5">${esc(lang)}</text></g>
-  ${tag ? tag.svg : ""}
-  ${tag && /LIVE/i.test(f.tag) ? `<circle class="live" cx="${28 + lw + 8 + tag.w + 10}" cy="${h - 33}" r="3" fill="${A}"/>` : ""}
-  ${arrowBtn(w - 44, 44, 16)}`;
-  return card(w, h, body, "r" + idx, sl);
-}
-
 function aboutCard() {
   const w = 880;
   const lines = wrap(cfg.intro ?? cfg.tagline, 96, 4);
@@ -588,9 +568,13 @@ function linkCard(l, i) {
 
 // ---------- write ----------
 await mkdir(OUT, { recursive: true });
-const files = { "dashboard.svg": dashboard() };
+const files = { "profile.svg": headerCard(cfg, esc), "dashboard.svg": dashboard() };
 TABS.forEach((t, i) => (files[`tab-${t.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.svg`] = tabCard(t, i)));
-FEATURED.forEach((f, i) => (files[`repo-${f.repo}.svg`] = repoCard(f, i)));
+for (const [index, project] of FEATURED.entries()) {
+  const mockup = (suffix) => readFile(join(ROOT, "mockups", project.repo + suffix + ".jpg"), "base64");
+  const [desktop, mobile] = await Promise.all([mockup(""), mockup("-mobile")]);
+  files[`repo-${project.repo}.svg`] = projectCard(project, index, esc, wrap, desktop, mobile);
+}
 files["about.svg"] = aboutCard();
 (cfg.links ?? []).forEach((l, i) => (files[`link-${l.label.toLowerCase()}.svg`] = linkCard(l, i)));
 // drop cards this version no longer makes (avatar files and anything not .svg are left alone)
@@ -606,26 +590,35 @@ console.log(`wrote ${Object.keys(files).length} cards · ${total} contributions 
   const share = (n) => `${Math.floor((100 / n) * 1e4) / 1e4}%`;
   const img = (file, alt, width) => `<img src="assets/${file}?v=${v}" alt="${esc(alt)}" width="${width}"/>`;
   const site = `https://${cfg.website}`;
-  const cards = FEATURED.map((f) => {
+  const cards = FEATURED.map((f, i) => {
     const href = f.url ?? `https://github.com/${cfg.login}/${f.repo}`;
-    return `<a href="${href}">${img(`repo-${f.repo}.svg`, `${f.title ?? f.repo}: ${f.description ?? ""}`, share(2))}</a>`;
+    return `<a href="${href}">${img(`repo-${f.repo}.svg`, `${f.title ?? f.repo}: ${f.description ?? ""}`, i === 0 ? "100%" : share(2))}</a>`;
   });
-  const rows = []; for (let i = 0; i < cards.length; i += 2) rows.push(cards.slice(i, i + 2).join(""));
+  const rows = cards.slice(0, 1);
+  for (let i = 1; i < cards.length; i += 2) rows.push(cards.slice(i, i + 2).join(""));
   // a tab's url may be an in-page anchor such as #projects
   const tabs = TABS.map((t) => `<a href="${t.url}">${img(`tab-${t.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.svg`, t.label, share(TABS.length))}</a>`);
   const links = (cfg.links ?? []).map((l) => `<a href="${l.url}">${img(`link-${l.label.toLowerCase()}.svg`, `${l.label}: ${l.value}`, share((cfg.links ?? []).length))}</a>`);
   const dashAlt = `${cfg.displayName}: ${cfg.tagline} ${fmt(total)} contributions in the last year; longest streak ${longest} days; ` +
     `stack: ${(cfg.stack ?? []).map(([g, items]) => `${g}: ${items.join(", ")}`).join("; ")}.`;
-  const md = `<div align="center">
+  const md = `<a href="${site}">${img("profile.svg", [cfg.displayName, cfg.tagline, ...cfg.facts, cfg.website].join(" · "), "100%")}</a>
+
+## Projects
+
+${rows.join("\n\n")}
+
+**Source code** · [depower](https://github.com/${cfg.login}/german-day-ahead-forecast) · [APEX F1 Analytics](https://github.com/${cfg.login}/apex-f1-analytics) · [AnimeRec](https://github.com/${cfg.login}/anime-recommender)
+
+<details>
+<summary>About me, tech stack and GitHub activity</summary>
 
 ${tabs.join("")}
-<a href="${site}">${img("dashboard.svg", dashAlt, "100%")}</a>
-<a name="projects"></a>
-${rows.join("\n")}
-${img("about.svg", `About: ${cfg.intro ?? ""} ${(cfg.facts ?? []).join(". ")}.`, "100%")}
-${links.join("")}
+${img("dashboard.svg", dashAlt, "100%")}
+${img("about.svg", cfg.intro, "100%")}
 
-</div>
+</details>
+
+${links.join("")}
 `;
   await writeFile(join(ROOT, "README.md"), md);
 }
